@@ -1,4 +1,4 @@
-# ProjectCuoiKiCoSoAI
+# Phần mở rộng — Pacman tìm đường và né ba ma
 
 Bài tập lớn Cơ sở trí tuệ nhân tạo, gồm Berkeley CS188 Spring 2026
 Project 1, 2, 3, 5 và phần mở rộng Pacman tìm đường, né ba ma trên mê cung 61×61.
