@@ -1,0 +1,360 @@
+\section*{Phần mở rộng: Một mê cung 61x61 với ba ma}
+\addcontentsline{toc}{section}{Phần mở rộng: Một mê cung 61x61 với ba ma}
+
+\FloatBarrier
+\subsection*{1. Kịch bản và đóng góp của bốn project}
+\addcontentsline{toc}{subsection}{1. Kịch bản và đóng góp của bốn project}
+
+Nhóm xây dựng một nhiệm vụ chung: Pacman tự tìm cách đi từ
+$S=(59,59)$ tới $G=(1,1)$ trên \textbf{một ma trận $61\times61$},
+đồng thời tránh \textbf{ba ma di chuyển ngẫu nhiên}. Ma trận có
+3.721 ô, gấp 2,72 lần diện tích \texttt{bigMaze} $37\times37$;
+1.900 ô đi được gồm 1.500 ô giá 1, 223 ô giá 5 và 177 ô giá 10.
+Nhờ chi phí khác nhau, đường ít bước chưa chắc rẻ nhất; có ma thì
+đường tối ưu tĩnh chưa chắc an toàn. Ở nhánh nhận dạng, tác tử chỉ
+nhận giá địa hình do mạng dự đoán từ ảnh giả lập có nhiễu.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lp{.66\linewidth}}
+\toprule
+Nền tảng & Nội dung đã thực hiện\\
+\midrule
+Project 1 & DFS, BFS, UCS, A* Manhattan và A* landmark; đối chiếu đường đi với Dijkstra độc lập.\\
+Project 2 & Minimax, Alpha--Beta, Expectimax sâu 2 với ba ma; đối chứng đường A* cố định.\\
+Project 3 & Huấn luyện Q dạng bảng và Q xấp xỉ trên chính bản đồ đã biết; kiểm tra với lượt ma ngẫu nhiên mới và đối chứng chỉ dẫn BFS.\\
+Project 5 & Phân loại ảnh địa hình thành ba mức giá; cấp ma trận giá dự đoán cho A* và Q xấp xỉ.\\
+\bottomrule
+\end{tabular}
+\caption{Bốn nhóm kỹ thuật cùng giải quyết một kịch bản 61x61. Các bộ điều khiển được so sánh thay thế nhau.}
+\end{table}
+
+Ma trận cố định dùng seed 113, giữ đúng dữ liệu bản đồ 61x61 đã có;
+chỉ dùng cặp S--G đầu tiên. Khoảng cách BFS không trọng số là 140.
+Ba ma khởi đầu tại $(59,39),(51,9),(21,1)$, tương ứng bước
+28, 70, 112 trên đường BFS (20\%, 50\%, 80\% chiều dài đường).
+Khoảng cách giữa hai ma bất kỳ ít nhất 42 bước hợp lệ. Mỗi vòng là
+Pacman $\to$ ma 1 $\to$ ma 2 $\to$ ma 3. Ma chọn đều hướng hợp lệ,
+không Stop; có thể cùng ô và không cản nhau. Chạm bất kỳ ma nào
+là thua, dừng ngay các lượt còn lại. Tới G mà không chạm ma là
+thắng trước lượt ma. Không thêm nhiễu hành động khi train hoặc test.
+
+Với hai ô kề $u,v$, giá cạnh là
+\[
+c(u,v)=\max\{t(u),t(v)\},\qquad t(\cdot)\in\{1,5,10\};
+\qquad c(u,u)=1\text{ cho Stop}.
+\]
+Phép tìm kiếm tĩnh có thêm đối chứng giá đồng nhất $c=1$ và không
+có ma để tách ảnh hưởng của hàm chi phí. Phạm vi này dùng thuật
+toán đã học, đặc trưng dễ giải thích và mạng nhỏ trên CPU, phù hợp
+nghiên cứu của sinh viên năm 4.
+
+Giao diện dùng bộ vẽ Pacman Berkeley: nền đen, tường xanh mảnh bo
+góc; Pacman vàng và ba ma đỏ, xanh dương, xanh lá. Đỏ--xám biểu diễn
+\textbf{thứ tự ô A* mở rộng thật}, không phải giá địa hình.
+Trong chế độ ba ma, lớp này là tham chiếu tĩnh, không phải cây
+Expectimax. Nút Phát lại dùng đúng quỹ đạo đã tính và lưu.
+
+% ANH: mr3_demo.png | MR3 | Ảnh chụp GUI 61x61 ba ma, Expectimax depth 2, seed môi trường 1001, khung đầu.
+\ResultImage{.72}{mr3_demo.png}
+{Một kịch bản 61x61 với ba ma, khung đầu của seed 1001 đã định trước. Episode này @@DEMO_OUTCOME@@ sau @@DEMO_STEPS@@ lượt, chi phí @@DEMO_COST@@. Vùng đỏ--xám là A* tĩnh tham chiếu.}
+
+\FloatBarrier
+\subsection*{2. Thiết kế thực nghiệm và độ đo}
+\addcontentsline{toc}{subsection}{2. Thiết kế thực nghiệm và độ đo}
+
+Cấu hình, seed, mã băm nguồn/ma trận được chốt trước lần chạy
+trong \path{protocol.json}. Bộ kết quả mới là
+\path{@@RUN@@}. Không gộp số liệu hai ma hoặc nhiều cỡ bản đồ cũ
+vào kết quả dưới đây. Một bản đồ duy nhất được dùng ở mọi nhánh;
+do đó đánh giá khả năng điều khiển trên \emph{bản đồ đã biết},
+không tuyên bố chuyển giao sang mê cung chưa thấy.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lp{.65\linewidth}}
+\toprule
+Phép thử & Thiết lập\\
+\midrule
+P1 tĩnh & Hai chế độ giá, năm phương pháp, 10 lần đo: 100 lượt thời gian; ba lần đo bộ nhớ riêng mỗi cấu hình: 30 lượt.\\
+P2 ba ma & Bốn bộ điều khiển, cùng 50 seed môi trường 1001--1050: 200 episode.\\
+P3 học & Hai loại Q, ba seed học 17/29/43, 4.000 episode mỗi loại/seed: 24.000 episode train; 450 episode test giá thật/giá ảnh.\\
+Đối chứng BFS & 50 episode với cùng seed ma, có chỉ dẫn đường và giá thật nhưng không học/không có đặc trưng né ma.\\
+P5 nhận dạng & 1.800 ảnh train, 450 validation, 900 test độc lập; ba điều kiện nối với A* trên cùng S--G.\\
+\bottomrule
+\end{tabular}
+\caption{700 episode đánh giá, tách khỏi 24.000 episode huấn luyện và phép tìm kiếm tĩnh.}
+\end{table}
+
+Độ đo tìm kiếm gồm đường hợp lệ, bước, giá thật $C$, tỷ số $C/C^*$,
+số trạng thái mở rộng, thời gian Search/Preprocess/Total và Peak.
+$C^*$ do Dijkstra dùng heap độc lập tính; landmark tính cả tiền
+xử lý vào Total/Peak. Bỏ một lượt làm nóng, đảo thứ tự thuật toán
+bằng seed cố định. Báo cáo median 10 lần thời gian, IQR trong CSV;
+Peak là median ba lần đo \texttt{tracemalloc} riêng, không phải RAM
+toàn tiến trình. Lặp đo cùng bài toán đánh giá dao động thời gian,
+không tạo thêm các bản đồ độc lập.
+
+Với điều khiển, đo thắng/chết/timeout, return, bước, giá thật,
+thời gian quyết định và số lần sinh successor. Giới hạn episode
+là $\min(800,\max(80,3d_B(S,G)+20))$, với $d_B$ là BFS có xét tường;
+test cố định có tối đa 440 lượt. Độ trễ không gồm GUI, ghi file và
+chuẩn bị bảng BFS. P1 đếm expanded, P2 đếm generated, không đồng
+nhất hai độ đo. Chi phí động chỉ tổng hợp trên ván thắng và luôn
+đi kèm tỷ lệ thắng; $C^*$ tĩnh không phải optimum của MDP có ma.
+
+\FloatBarrier
+\subsection*{3. Project 1: Tìm đường và chi phí tính toán}
+\addcontentsline{toc}{subsection}{3. Project 1: Tìm đường và chi phí tính toán}
+
+Gọi trực tiếp các hàm tìm kiếm đã triển khai. Ngoài Manhattan,
+bốn landmark và khoảng cách Dijkstra cho heuristic
+\[
+h_L(s)=\max\left(h_M(s),\max_{\ell\in L}|d(\ell,G)-d(\ell,s)|\right).
+\]
+Cạnh đối xứng, dương nên bất đẳng thức tam giác cho cận dưới;
+lấy max các heuristic nhất quán vẫn nhất quán. Landmark là kỹ
+thuật tham khảo, không được trình bày là phát minh của nhóm.
+
+\begin{table}[H]
+\centering\scriptsize
+\begin{tabular}{llrrrrr}
+\toprule
+Giá & Phương pháp & $C/C^*$ & Bước & Expanded & Total(ms) & Peak(MiB)\\
+\midrule
+@@STATIC_ROWS@@
+\bottomrule
+\end{tabular}
+\caption{Cùng một ma trận/cặp S--G; median 10 lần thời gian và ba lần đo Peak riêng.}
+\end{table}
+
+Mọi đường đều hợp lệ. Ở weighted, UCS và hai A* đạt chi phí tối ưu
+350; A* Manhattan có 148 bước, mở rộng 1.223 trạng thái.
+@@STATIC_DISCUSSION@@ Không suy rộng hiệu quả từ một bản đồ;
+đặc biệt giảm nút chưa đủ chứng minh giảm tổng thời gian nếu cần
+tiền xử lý hoặc thêm bộ nhớ.
+
+% ANH: mr3_tim_kiem.png | MR3 | Biểu đồ số nút, thời gian và tỷ số chi phí từ static_summary.csv của lần chạy 61x61 ba ma.
+\ResultImage{.8}{mr3_tim_kiem.png}
+{Tìm kiếm tĩnh trên đúng một bản đồ 61x61; biểu đồ được xuất từ dữ liệu đo thực tế.}
+% ANH: mr3_astar.png | MR3 | Ảnh chụp A* weighted trên bản 61x61, hoàn thành đường thật 148 bước, chi phí 350, expanded 1223.
+\ResultImage{.704}{mr3_astar.png}
+{A* tĩnh: 148 bước, chi phí 350, expanded 1223. SCORE là điểm trò chơi Berkeley, khác tổng chi phí địa hình.}
+
+\FloatBarrier
+\subsection*{4. Project 2: Quyết định trước ba ma}
+\addcontentsline{toc}{subsection}{4. Project 2: Quyết định trước ba ma}
+
+Trạng thái chứa vị trí Pacman và tuple ba ma; getNumAgents trả 4.
+Ở độ sâu 2, một nhánh hoàn chỉnh gồm hai lượt Pacman và sáu lượt
+ma. Minimax/Alpha--Beta có ba tầng MIN liên tiếp; Expectimax có
+ba tầng kỳ vọng. Cùng hàm đánh giá lá:
+\[
+E(s)=-0.1C(s)-1.5d_B(p,G)
+-7\sum_{j=1}^{3}\frac{1}{d_1(p,m_j)+0.5}
++1000\mathbf1_{\mathrm{win}}-1000\mathbf1_{\mathrm{lose}}.
+\]
+Đối chứng A* cố định chỉ thực thi kế hoạch tĩnh, không né ma.
+Các thuật toán dùng cùng 50 seed để tái lập ngẫu nhiên; đường ma
+thực tế vẫn có thể khác khi trạng thái/hành động Pacman khác.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Điều khiển & Thắng/50 & Chết & Timeout & Khoảng Wilson 95\%\\
+\midrule
+@@P2_ROWS@@
+\bottomrule
+\end{tabular}
+\caption{Kết quả trên một bản đồ cố định. Khoảng Wilson chỉ mô tả tỷ lệ thắng theo ngẫu nhiên của ma tại kịch bản này.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Tìm kiếm & Generated/lượt & Quyết định(ms/lượt) & Median giá khi thắng\\
+\midrule
+@@P2_COST_ROWS@@
+\bottomrule
+\end{tabular}
+\caption{Hai cột tính toán lấy trung bình trên mọi episode; cột chi phí chỉ lấy các episode thắng.}
+\end{table}
+
+50 cặp Minimax--Alpha--Beta trùng kết cục, số bước, giá và return;
+Alpha--Beta không sinh nhiều trạng thái hơn ở bất kỳ cặp nào.
+@@P2_DISCUSSION@@ Các kết quả gắn với ba ma ngẫu nhiên và hàm
+đánh giá đã chọn, không phải bảo đảm thắng với mọi đối thủ.
+
+% ANH: mr3_p2.png | MR3 | Tỷ lệ thắng và generated successors của bốn bộ điều khiển từ dynamic.csv, 50 seed mỗi phương pháp.
+\ResultImage{.8}{mr3_p2.png}
+{Ba ma trên 61x61: tỷ lệ thắng và lượng tìm kiếm thực tế, xuất từ CSV.}
+
+\FloatBarrier
+\subsection*{5. Project 3: Học trên bản đồ 61x61 đã biết}
+\addcontentsline{toc}{subsection}{5. Project 3: Học trên bản đồ 61x61 đã biết}
+
+Dùng nguyên QLearningAgent/ApproximateQAgent. Mỗi loại học ba seed,
+4.000 episode/seed; $\gamma=0.9$, alpha bảng 0.3, xấp xỉ 0.03.
+Epsilon 0.25 trong 3.000 episode đầu, 0.1 trong 1.000 cuối.
+Mục tiêu G cố định: 1.000 episode đầu chọn start cách G 12--30
+bước BFS; sau đó chọn các start cách ít nhất 12 bước, mỗi episode
+thứ ba dùng đúng S của nhiệm vụ. Ba ma được đặt theo cùng quy tắc
+20\%/50\%/80\% chiều dài đường BFS từ start tới G, làm tròn xuống và
+giữ ba ô nội bộ khác nhau. Không có bản đồ huấn luyện phụ hoặc cỡ lưới khác.
+
+Bảng Q dùng cùng đối tượng bản đồ khi train/test để khóa trạng
+thái có thể được nhận lại, không vô tình biến mọi trạng thái thử
+thành chưa gặp. Khi test, epsilon/alpha bằng 0, giá trị đã học
+không thay đổi. 50 seed ma 1001--1050 không được dùng làm seed
+episode huấn luyện. Đây là tách lượt chơi trên bản đồ đã biết,
+không phải tách bản đồ train/test. Phần thưởng:
+\[
+r=-0.1c+3(d_B^{\mathrm{trước}}-d_B^{\mathrm{sau}})
++20\mathbf1_{\mathrm{win}}-40\mathbf1_{\mathrm{death}}-10\mathbf1_{\mathrm{timeout}}.
+\]
+Thưởng tiến độ giúp tránh đứng trước ô đắt; không khẳng định phép
+shaping này bảo toàn policy tối ưu chi phí gốc dưới chiết khấu.
+
+Chín đặc trưng gồm bias, giảm BFS, giá quan sát/10, chạm ma ngay,
+tổng rủi ro, rủi ro lớn nhất, rủi ro bị ít nhất một ma bắt, tới G,
+và Stop. Với vị trí sau hành động $n$, đặt
+\[
+p_j=\frac{\#\{v\in N(m_j):v=n\}}{|N(m_j)|},\qquad
+p_{\mathrm{bắt}}=1-\prod_{j=1}^{3}(1-p_j).
+\]
+Như vậy ma thứ ba thực sự ảnh hưởng quyết định. Tường và mô hình
+ma một bước được biết; trọng số học bằng cập nhật Q của Project 3.
+Đối chứng BFS dùng cùng chỉ dẫn/giá, chọn tiến về G rồi ưu tiên
+giá thấp khi hòa, nhưng không học và không có đặc trưng né ma.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Seed học & Q bảng /50 & Q xấp xỉ giá thật /50 & Q xấp xỉ giá ảnh /50\\
+\midrule
+@@RL_ROWS@@
+\midrule
+Tổng ba seed & @@TAB_TOTAL@@/150 & @@APP_TOTAL@@/150 & @@VIS_TOTAL@@/150\\
+\bottomrule
+\end{tabular}
+\caption{Mỗi vector trọng số được giữ cố định trong 50 episode test. Ba seed học là ba lần huấn luyện, không phải ba bản đồ.}
+\end{table}
+
+@@RL_DISCUSSION@@ Điểm trên đồ thị train thấp hơn test có thể do
+epsilon dương và start thay đổi; không dùng mức thắng test để
+khẳng định hội tụ. Các episode dùng chung bản đồ/seed/trọng số
+có liên hệ, nên không gộp 150 ván thành bằng chứng về nhiều bản đồ.
+
+% ANH: mr3_p3.png | MR3 | Kết quả test theo ba seed học, baseline BFS và đường train từ rl_testing/rl_training/rl_baseline.csv.
+\ResultImage{.8}{mr3_p3.png}
+{Q-learning trên cùng 61x61: chấm đen là kết quả từng seed học; đường train lấy trung bình ba seed theo khối 200 episode.}
+
+\FloatBarrier
+\subsection*{6. Project 5: Nhận dạng và ảnh hưởng tới quyết định}
+\addcontentsline{toc}{subsection}{6. Project 5: Nhận dạng và ảnh hưởng tới quyết định}
+
+Tạo ảnh xám 28x28 cho ba giá địa hình bằng họa tiết chấm/chéo/lưới,
+thay đổi pha, chu kỳ, tương phản và nhiễu Gaussian $\sigma=0.22$.
+Tái sử dụng DigitClassificationModel, hàm train và cross-entropy,
+đổi đầu ra của đối tượng thành ba lớp $784\to256\to128\to3$;
+không sửa tệp Project 5. Tường, vị trí ma vẫn biết đúng.
+
+1.800 ảnh train, 450 validation, 900 test cân bằng lớp, seed sinh
+101/202/303 độc lập; seed mạng 0. Chọn mô hình bằng validation.
+Kết quả test @@VISION_CORRECT@@/900 (@@VISION_PCT@@\%), so với
+33,33\% của một lớp cố định; huấn luyện @@VISION_TIME@@ giây,
+suy luận batch 900 ảnh @@VISION_INFER@@ ms. Ảnh trên bản đồ dùng
+seed 5000 riêng, đúng @@MAP_VISION_CORRECT@@/1900 ô đi được.
+Đây là dữ liệu giả lập, không phải ảnh địa hình thực hay test MNIST.
+
+% ANH: mr3_p5.png | MR3 | Ảnh test giả lập và confusion matrix 900 ảnh từ mô hình đã huấn luyện lại trong kịch bản 61x61.
+\ResultImage{.8}{mr3_p5.png}
+{Nhận dạng ba giá địa hình: ảnh test và ma trận nhầm lẫn độc lập; hàng là lớp thật, cột là dự đoán.}
+
+Giá nhận dạng cấp cho A* và Q xấp xỉ. Với A*, cùng S--G được thử
+ba điều kiện; đường được chấm lại bằng giá thật và optimum 350.
+Lỗi 10\% là chủ động đổi thêm nhãn sau dự đoán để khảo sát lỗi
+cảm biến, không phải tỷ lệ lỗi thực của mạng.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Đầu vào A* & Bước & Giá thật & $C/C^*$\\
+\midrule
+@@PERCEPTION_ROWS@@
+\bottomrule
+\end{tabular}
+\caption{Ba điều kiện quan sát trên một truy vấn, mọi đường đều hợp lệ. Đây không phải trung bình nhiều bản đồ.}
+\end{table}
+
+@@VISION_DISCUSSION@@ Với Q xấp xỉ, giữ nguyên trọng số và 50 seed
+mỗi lần học khi đổi giá thật sang giá ảnh: @@VISION_RL_DISCUSSION@@
+Vì vậy cần đánh giá cả kết cục lẫn chi phí đường đi, thay vì chỉ
+dùng accuracy ảnh để suy ra chất lượng điều khiển.
+
+% ANH: mr3_tich_hop.png | MR3 | So sánh chi phí đường A* và kết quả Q xấp xỉ khi dùng giá thật/giá ảnh từ dữ liệu chạy mới.
+\ResultImage{.8}{mr3_tich_hop.png}
+{Đưa đầu ra nhận dạng vào tìm kiếm và điều khiển, đánh giá trên chi phí địa hình thật.}
+
+\FloatBarrier
+\subsection*{7. Kiểm chứng và cách chạy}
+\addcontentsline{toc}{subsection}{7. Kiểm chứng và cách chạy}
+
+Mười kiểm thử nhỏ đều đạt: gồm khoảng cách ma trên bản đồ thật,
+ma thứ ba di chuyển/va chạm,
+đặc trưng rủi ro đủ ba ma, dừng sớm khi bị bắt và đối chiếu
+Minimax/Expectimax với bộ tính độc lập qua đủ ba lượt ma.
+Kiểm chứng bộ dữ liệu xác nhận 100 đường tĩnh/30 phép đo bộ nhớ,
+700 episode, 50 cặp Minimax--Alpha--Beta, mã băm nguồn/ma trận,
+đường A* và checkpoint mạng. Tất cả 50 quỹ đạo Expectimax được
+phát lại theo RNG, đối chiếu cả ba vị trí ma, va chạm, giá và return.
+Lưu cả bảng Q nén, trọng số Q xấp xỉ, mô hình ảnh, CSV và nhật ký.
+
+% ANH: mr3_kiem_chung.png | MR3 | Ảnh chụp cửa sổ đọc kết quả CSV/JSON và trạng thái kiểm chứng của kịch bản duy nhất 61x61 ba ma.
+\ResultImage{.8}{mr3_kiem_chung.png}
+{Cửa sổ đọc kết quả thực và kiểm chứng, không phải đầu ra autograder Berkeley.}
+
+Mã ở \path{mo_rong/ba_ma_61/}; gói tái lập
+\path{mo_rong/phan_mo_rong_61_ba_ma.zip}. Bộ điều hợp chạy từng
+project trong tiến trình riêng; giữ nguyên chín tệp lời giải gốc.
+Từ thư mục \texttt{CuoiKi}, cần Python 3.12, PyTorch CPU, NumPy,
+Matplotlib và Tkinter:
+\begin{samepage}
+{\small\begin{verbatim}
+.\mo_rong\chay_ba_ma_61.ps1
+.\mo_rong\chay_ba_ma_61.ps1 astar
+.\mo_rong\chay_ba_ma_61.ps1 viewer
+.\mo_rong\chay_ba_ma_61.ps1 check
+.\mo_rong\chay_ba_ma_61.ps1 verify
+.\mo_rong\chay_ba_ma_61.ps1 all
+\end{verbatim}}
+\end{samepage}
+Nếu máy chặn script, thêm
+\texttt{powershell -NoProfile -ExecutionPolicy Bypass -File}.
+Không tham số mở quỹ đạo ba ma, \texttt{all} thực thi lại toàn
+bộ và tạo thư mục kết quả mới. Các lối vào cũ cũng trỏ bản 61x61
+ba ma. @@REPRODUCTION@@
+
+\FloatBarrier
+\subsection*{8. Kết quả đạt được và giới hạn}
+\addcontentsline{toc}{subsection}{8. Kết quả đạt được và giới hạn}
+
+Nhóm đã nối bốn project vào một nhiệm vụ có ma trận lớn, địa hình
+không đồng nhất, ba đối thủ ngẫu nhiên và sai số nhận dạng. Có đối
+chứng tĩnh/động, chỉ dẫn không học, nhiều seed học, lượt chơi mới,
+độ đo chất lượng/tính toán và dữ liệu tái lập. Kết quả ghi đúng cả
+thành công lẫn thất bại, không thay một ván minh họa cho thống kê.
+
+Giới hạn: chỉ một bản đồ cố định, không đánh giá độ nhạy theo kích
+thước hoặc khái quát sang bản đồ khác; tường/BFS/mô hình ma một
+bước đã biết; ảnh hoàn toàn giả lập. Không chứng minh hội tụ Q,
+tối ưu MDP động hoặc bảo đảm thắng mọi lượt. Thời gian phụ thuộc
+máy và không gồm chuẩn bị BFS; thêm ma làm cây sâu 2 tốn tính toán
+hơn. Các kết luận chỉ áp dụng cấu hình/đối thủ và ngân sách đã đo.
+
+\clearpage
+\phantomsection

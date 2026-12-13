@@ -1,0 +1,21 @@
+P2 P1_fixed_route 1010
+P2 Minimax 1010
+P2 AlphaBeta 1010
+P2 Expectimax 1010
+P2 P1_fixed_route 1020
+P2 Minimax 1020
+P2 AlphaBeta 1020
+P2 Expectimax 1020
+P2 P1_fixed_route 1030
+P2 Minimax 1030
+P2 AlphaBeta 1030
+P2 Expectimax 1030
+P2 P1_fixed_route 1040
+P2 Minimax 1040
+P2 AlphaBeta 1040
+P2 Expectimax 1040
+P2 P1_fixed_route 1050
+P2 Minimax 1050
+P2 AlphaBeta 1050
+P2 Expectimax 1050
+DYNAMIC maze_61x61_seed113.json

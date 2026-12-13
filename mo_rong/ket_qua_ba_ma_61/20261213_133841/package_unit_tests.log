@@ -1,0 +1,15 @@
+test_actual_p2_agents_and_pruning (__main__.Checks.test_actual_p2_agents_and_pruning) ... ok
+test_actual_p3_unseen_actions_and_terminal_td (__main__.Checks.test_actual_p3_unseen_actions_and_terminal_td) ... ok
+test_collision_and_goal_terminal (__main__.Checks.test_collision_and_goal_terminal) ... ok
+test_fixed_map_ghost_spacing (__main__.Checks.test_fixed_map_ghost_spacing) ... ok
+test_known_cost_and_navigation (__main__.Checks.test_known_cost_and_navigation) ... ok
+test_reproducible_transitions_and_action_noise (__main__.Checks.test_reproducible_transitions_and_action_noise) ... ok
+test_second_ghost_turn_and_early_stop (__main__.Checks.test_second_ghost_turn_and_early_stop) ... ok
+test_texture_split_and_shape (__main__.Checks.test_texture_split_and_shape) ... ok
+test_third_ghost_collision_and_risk (__main__.Checks.test_third_ghost_collision_and_risk) ... ok
+test_three_ghost_initial_positions (__main__.Checks.test_three_ghost_initial_positions) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.756s
+
+OK

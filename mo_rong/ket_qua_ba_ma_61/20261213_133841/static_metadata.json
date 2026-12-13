@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "timed_runs": 100,
+  "memory_runs": 30,
+  "repeats": 10,
+  "queries_per_map": 1,
+  "warmup_runs": 1,
+  "timing_excludes_memory_instrumentation": true,
+  "landmark_preprocessing_in_total_and_peak": true,
+  "source_sha256": {
+    "mo_rong\\ba_ma_61\\static_search.py": "c1ad5d862f9c74b4bc2e55a668499b81a7c8216c91137a61cc946a77ef71380e",
+    "mo_rong\\run.py": "bad8ed331aebd043f70d289a22d31b9da5e7e9d8d67bc17236d48e9cbb4419b2",
+    "project1\\search\\search.py": "7ca9b9786b720e804d7c5a796b9b1a40ef14a16d88e7f44d343fd54017ad4c6f"
+  }
+}

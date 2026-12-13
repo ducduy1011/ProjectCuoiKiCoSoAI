@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "isolated_full_rerun": true,
+  "extracted_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\cuoiki-three-spaced-repro-mcsvvd9z",
+  "tested_archive_sha256": "43aff0023397c81b8f7e6d91f19602bdaa11aab0d840826504e0180b1ea6e229",
+  "original_run": "mo_rong/ket_qua_ba_ma_61/20261213_133841",
+  "reproduced_run": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\cuoiki-three-spaced-repro-mcsvvd9z\\mo_rong\\ket_qua_ba_ma_61\\20261213_135032",
+  "compared_rows": {
+    "static.csv": 100,
+    "static_memory.csv": 30,
+    "static_summary.csv": 10,
+    "dynamic.csv": 200,
+    "rl_testing.csv": 450,
+    "rl_training.csv": 120,
+    "rl_baseline.csv": 50,
+    "perception_planning.csv": 3,
+    "vision_map_accuracy.csv": 1
+  },
+  "excluded_measurements": [
+    "decision_ms",
+    "max_decision_ms",
+    "peak_mib",
+    "preprocess_ms",
+    "search_ms",
+    "search_ms_q1",
+    "search_ms_q3",
+    "search_q1_ms",
+    "search_q3_ms",
+    "total_ms",
+    "total_ms_q1",
+    "total_ms_q3",
+    "train_seconds"
+  ],
+  "exact_confusion_matrix": true,
+  "exact_approximate_weights": true,
+  "exact_tabular_tables": true,
+  "unit_tests": 10,
+  "note": "Outcomes, actions-derived costs, training curves and node counts match. Wall-clock and allocation measurements are excluded."
+}

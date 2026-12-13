@@ -1,0 +1,18 @@
+{
+  "source_url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/projects/input.txt",
+  "official_corpus_bytes": 1115393,
+  "local_corpus_bytes": 1115393,
+  "official_sha256": "53493bf304b639aba6a47400da75c58ce32372b378fd2cd9d16ee987aeb12e4e",
+  "local_sha256": "53493bf304b639aba6a47400da75c58ce32372b378fd2cd9d16ee987aeb12e4e",
+  "corpus_identical_after_line_ending_normalization": true,
+  "source_files": {
+    "gpt_model.py": {
+      "identical_to_berkeley_zip": true,
+      "sha256": "c1e7035cc4286cffc4d24ed26513eeec1cb601b784325a2b13a08d7d7d12b650"
+    },
+    "chargpt.py": {
+      "identical_to_berkeley_zip": true,
+      "sha256": "50b815160bc310dd4afc95e7ee717c577d64fb9d3cd3267b31eb4f1d79d2ce70"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "train": 1800,
+  "development": 450,
+  "test": 900,
+  "train_seed": 101,
+  "dev_seed": 202,
+  "test_seed": 303,
+  "model_seed": 0,
+  "test_accuracy": 0.9877777777777778,
+  "majority_accuracy": 0.3333333333333333,
+  "confusion": [
+    [
+      293,
+      0,
+      7
+    ],
+    [
+      0,
+      297,
+      3
+    ],
+    [
+      1,
+      0,
+      299
+    ]
+  ],
+  "train_seconds": 1.5754886999930022,
+  "inference_ms_900": 4.1556,
+  "synthetic_only": true,
+  "architecture": "784-256-128-3; adapted Project 5 model and training"
+}

@@ -1,0 +1,16 @@
+RUN C:\Users\ADMIN\AppData\Local\Temp\cuoiki-three-spaced-repro-mcsvvd9z\mo_rong\ket_qua_ba_ma_61\20261213_135032
+STAGE vision
+STAGE search
+STAGE dynamic
+STAGE rl
+STAGE static
+STAGE baseline
+PASS: Frozen sources/map hashes match; exactly ONE connected 61x61 scenario with three ghosts
+PASS: 100 static timing runs + 30 separate memory runs; optimal methods match independent Dijkstra
+PASS: 700 evaluation episodes, three planning cases and 24000 training episodes have consistent rows
+PASS: 50 paired Minimax/AlphaBeta runs have identical outcomes/actions costs; pruning never increases nodes
+PASS: Saved A* route and perception-planning costs match independent true-cost oracle
+PASS: Three independent training seeds; same known map, held-out ghost episodes; saved tabular values and ApproxQ weights
+PASS: All 50 Expectimax trajectories replay ALL THREE ghost positions, early termination, costs and rewards exactly
+PASS: Saved terrain network reproduces independent 900-image confusion matrix; one predicted 61x61 map
+COMPLETED C:\Users\ADMIN\AppData\Local\Temp\cuoiki-three-spaced-repro-mcsvvd9z\mo_rong\ket_qua_ba_ma_61\20261213_135032

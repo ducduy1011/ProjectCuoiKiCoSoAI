@@ -1,0 +1,33 @@
+Project 5 Q7 | actual training using original train_single_iteration
+seed=0 | CPU threads=1 | block=10 | embedding=100 | layers=6 | batch=32 | Adam lr=0.00004
+Corpus: 1115393 characters | vocabulary: 65 | training samples: 1115383
+Fixed probe: 128 training windows; not an independent validation/test set.
+Step 0: fixed training-probe CE=4.291562
+Step 1000: fixed training-probe CE=2.561601 | elapsed=13.2s
+Step 2000: fixed training-probe CE=2.357408 | elapsed=26.7s
+Step 3000: fixed training-probe CE=2.266795 | elapsed=40.9s
+Step 4000: fixed training-probe CE=2.212722 | elapsed=53.9s
+Step 5000: fixed training-probe CE=2.180168 | elapsed=67.1s
+Step 6000: fixed training-probe CE=2.146931 | elapsed=80.2s
+Step 7000: fixed training-probe CE=2.119932 | elapsed=93.5s
+Step 8000: fixed training-probe CE=2.098166 | elapsed=106.8s
+Step 9000: fixed training-probe CE=2.075155 | elapsed=121.0s
+Step 10000: fixed training-probe CE=2.058351 | elapsed=135.8s
+Completed: 10000 optimizer updates; finite parameters; generate adds exactly 500 valid characters.
+Prompt: Pacman
+Generated text (actual, unedited):
+Pacman:
+Yourivify once wil thit dicering a shove degar,
+Andiind imy carans? tho me wen triWhatan.
+
+Nourd besor a roigh: me net pacims by ares?
+ncug haven
+That boy, ren enemes,
+N&Mont wamle
+Which thy dou yespullvenc, ay I roparom the touren the me
+It ase y conarn.
+
+TIUgry ERULANG E:
+GLLArond mak:
+Afe'The do he hen angele ploun be alfok shanqull'd of of choulilbbus clollibutang cery the and fake wee hy
+Le hasw to at be falatham chesoomsur sorucst be rease tksenosts anear, of wise can to your muse in sir

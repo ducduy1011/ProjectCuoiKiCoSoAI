@@ -1,0 +1,4 @@
+﻿map,size,observation,steps,actual_cost,optimal_cost,stretch,expanded,search_ms
+maze_61x61_seed113.json,61,true,148,350,350,1.0,1223,2.9093
+maze_61x61_seed113.json,61,vision,148,350,350,1.0,1247,2.994
+maze_61x61_seed113.json,61,corrupted_10pct,148,376,350,1.0742857142857143,1349,3.1145
